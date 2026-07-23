@@ -1,0 +1,1007 @@
+/* ==========================================================================
+   HỆ THỐNG ĐÁNH GIÁ KPI 46 VỊ TRÍ VIỆC LÀM CẤP XÃ
+   GIAO DIỆN CHUẨN ĐẢNG & NHÀ NƯỚC VIỆT NAM (VIETNAM GOVERNMENT KPI PORTAL)
+   Căn cứ: Quy định 366-QĐ/TW, QĐ 399-QĐ/TU, QĐ 507-QĐ/TU & HD 02-HD/BTCTW
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  /* Party & State Color Palette */
+  --party-red-dark: #800000;
+  --party-red: #990000;
+  --party-red-bright: #b71c1c;
+  --party-red-light: #da251c;
+  --party-red-subtle: #fff5f5;
+  
+  --gold-star: #ffdf00;
+  --gold-metallic: #ffd700;
+  --gold-bronze: #d4af37;
+  --gold-light: #fef9c3;
+  --gold-border: #eab308;
+  
+  --gov-navy: #0f172a;
+  --gov-slate: #1e293b;
+  --gov-border: #e2e8f0;
+  
+  --bg-main: #f3f4f6;
+  --bg-card: #ffffff;
+  
+  --text-dark: #111827;
+  --text-muted: #4b5563;
+  --text-light: #ffffff;
+  
+  /* Excel Table Highlights */
+  --excel-input-bg: #fffde7;
+  --excel-input-border: #fef08a;
+  --excel-calc-bg: #ecfdf5;
+  --excel-calc-text: #065f46;
+  
+  /* Rating Badges */
+  --badge-excellent-bg: #15803d;
+  --badge-excellent-text: #ffffff;
+  --badge-good-bg: #0284c7;
+  --badge-good-text: #ffffff;
+  --badge-fair-bg: #d97706;
+  --badge-fair-text: #ffffff;
+  --badge-poor-bg: #dc2626;
+  --badge-poor-text: #ffffff;
+  
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.12), 0 4px 6px -2px rgba(0,0,0,0.08);
+  --shadow-gold: 0 4px 14px rgba(212, 175, 55, 0.35);
+  
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: 'Merriweather', 'Times New Roman', Times, serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================================================
+   1. NATIONAL TOP HEADER BAR (THANH QUỐC HIỆU & QUỐC KỲ)
+   ========================================================================== */
+
+.top-national-bar {
+  background: linear-gradient(90deg, #7a0000 0%, #990000 50%, #7a0000 100%);
+  color: #ffffff;
+  border-bottom: 2px solid var(--gold-bronze);
+  padding: 0.35rem 2rem;
+  font-size: 0.8rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.top-national-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.national-title-box {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.national-flag-icon {
+  width: 26px;
+  height: 18px;
+  background-color: var(--party-red-bright);
+  border: 1px solid var(--gold-metallic);
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-star);
+  font-size: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.national-motto {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--gold-metallic);
+  text-transform: uppercase;
+  font-size: 0.82rem;
+}
+
+.national-submotto {
+  font-family: var(--font-sans);
+  color: #fef08a;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.top-national-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: #fde047;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.top-national-right i {
+  color: var(--gold-star);
+}
+
+/* ==========================================================================
+   2. MAIN PORTAL HEADER (BANNER ĐẢNG & NHÀ NƯỚC)
+   ========================================================================== */
+
+header.app-header {
+  background: radial-gradient(circle at 10% 20%, #b71c1c 0%, #800000 60%, #4a0000 100%);
+  color: #ffffff;
+  padding: 1.25rem 2rem;
+  border-bottom: 4px solid var(--gold-bronze);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-lg);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(183, 28, 28, 0.95) 0%, rgba(128, 0, 0, 0.98) 60%, rgba(74, 0, 0, 1) 100%),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0, transparent 40px, rgba(212, 175, 55, 0.05) 41px, rgba(212, 175, 55, 0.05) 42px);
+}
+
+.header-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.brand-section {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.brand-emblem {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #ffd700 0%, #d4af37 50%, #996515 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-gold), inset 0 0 8px rgba(255,255,255,0.6);
+  border: 2px solid #ffffff;
+  color: #7a0000;
+  font-size: 1.75rem;
+  flex-shrink: 0;
+}
+
+.brand-text h1 {
+  font-family: var(--font-sans);
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.brand-text .gov-tag {
+  display: inline-block;
+  background: rgba(255, 223, 0, 0.15);
+  border: 1px solid rgba(255, 223, 0, 0.4);
+  color: var(--gold-star);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.brand-text p {
+  font-size: 0.82rem;
+  color: #fef08a;
+  margin-top: 0.2rem;
+  font-weight: 500;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+/* Government Styled Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  color: #ffffff;
+  border: 1px solid #3b82f6;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+  color: #ffffff;
+  border: 1px solid #22c55e;
+}
+.btn-success:hover {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+  color: #3b1900;
+  border: 1px solid var(--gold-metallic);
+  text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+}
+.btn-gold:hover {
+  background: linear-gradient(135deg, #ffd700 0%, #d4af37 100%);
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-outline {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 239, 150, 0.4);
+  color: #ffffff;
+  backdrop-filter: blur(4px);
+}
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  border-color: var(--gold-star);
+}
+
+/* ==========================================================================
+   3. POSITION & PERSONNEL SELECTOR BAR (HỒ SƠ CÁN BỘ)
+   ========================================================================== */
+
+.position-bar {
+  background: #ffffff;
+  border-bottom: 2px solid #e2e8f0;
+  padding: 1.25rem 2rem;
+  box-shadow: var(--shadow-sm);
+  background-image: linear-gradient(to bottom, #ffffff, #fafafa);
+}
+
+.position-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2.2fr 1.2fr 1fr 1.2fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+@media (max-width: 1024px) {
+  .position-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .position-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* AI Smart Position Insight Panel */
+.ai-insight-panel {
+  max-width: 1440px;
+  margin: 1rem auto 0 auto;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1.5px solid #fde047;
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1.25rem;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
+  animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ai-insight-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+  border-bottom: 1px dashed #fcd34d;
+  padding-bottom: 0.4rem;
+}
+
+.ai-badge {
+  background: linear-gradient(135deg, #800000, #b71c1c);
+  color: #ffd700;
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.ai-pos-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--party-red-dark);
+}
+
+.ai-insight-body {
+  display: grid;
+  grid-template-columns: 1.2fr 2fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .ai-insight-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ai-focus-axes-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ai-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #78350f;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ai-focus-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ai-focus-tag {
+  background: #ffffff;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.ai-focus-tag i {
+  color: var(--party-red-bright);
+}
+
+.ai-role-summary-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ai-role-text {
+  font-size: 0.88rem;
+  color: #451a03;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.badge-gold-sm {
+  background: #fef08a;
+  color: #854d0e;
+  border: 1px solid #eab308;
+  font-size: 0.7rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-weight: 800;
+  margin-left: 0.35rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--party-red);
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.form-group label i {
+  color: var(--gold-bronze);
+  font-size: 0.9rem;
+}
+
+.form-control {
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-family: inherit;
+  background-color: #ffffff;
+  color: var(--text-dark);
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--party-red-bright);
+  box-shadow: 0 0 0 3.5px rgba(183, 28, 28, 0.15);
+  background-color: #ffffff;
+}
+
+select.form-control {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--party-red-dark);
+}
+
+select.form-control optgroup {
+  font-weight: 800;
+  color: #1e293b;
+  background: #f1f5f9;
+  padding: 0.5rem;
+}
+
+select.form-control option {
+  font-weight: 500;
+  color: #0f172a;
+  background: #ffffff;
+  padding: 0.4rem;
+}
+
+/* ==========================================================================
+   4. NAVIGATION TABS (THANH TAB CHUYÊN NGHIỆP)
+   ========================================================================== */
+
+.tabs-bar {
+  background: #e2e8f0;
+  border-bottom: 2px solid var(--gold-bronze);
+  padding: 0 2rem;
+  box-shadow: inset 0 -2px 4px rgba(0,0,0,0.05);
+}
+
+.tabs-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  padding: 0.9rem 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #475569;
+  background: #cbd5e1;
+  border: 1px solid #bde2f0;
+  border-bottom: none;
+  border-top-left-radius: var(--radius-sm);
+  border-top-right-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  margin-top: 0.3rem;
+}
+
+.tab-btn i {
+  font-size: 1rem;
+  color: #64748b;
+}
+
+.tab-btn:hover {
+  color: var(--party-red);
+  background: #f1f5f9;
+}
+
+.tab-btn.active {
+  color: var(--party-red-dark);
+  background: #ffffff;
+  border: 1.5px solid var(--gold-bronze);
+  border-bottom: 3px solid #ffffff;
+  margin-bottom: -2px;
+  box-shadow: 0 -3px 8px rgba(0,0,0,0.06);
+}
+
+.tab-btn.active i {
+  color: var(--party-red-bright);
+}
+
+/* ==========================================================================
+   5. MAIN CONTENT AREA
+   ========================================================================== */
+
+main.main-content {
+  flex: 1;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.75rem 2rem;
+}
+
+.tab-panel {
+  display: none;
+}
+.tab-panel.active {
+  display: block;
+  animation: fadeIn 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   6. CARDS & EXECUTIVE STATS GRID
+   ========================================================================== */
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1px solid #cbd5e1;
+  box-shadow: var(--shadow-sm);
+  padding: 1.35rem;
+  margin-bottom: 1.5rem;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 2px solid #f1f5f9;
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--party-red-dark);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  letter-spacing: -0.01em;
+}
+
+.card-title i {
+  color: var(--gold-bronze);
+}
+
+/* Stats Summary Cards */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: #cbd5e1;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.stat-card.stat-primary::before { background: var(--party-red-bright); }
+.stat-card.stat-teal::before { background: #0d9488; }
+.stat-card.stat-green::before { background: #15803d; }
+.stat-card.stat-purple::before { background: #7c3aed; }
+.stat-card.stat-gold::before { background: var(--gold-bronze); }
+
+.stat-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  flex-shrink: 0;
+}
+
+.stat-icon.blue { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.stat-icon.green { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+.stat-icon.amber { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+.stat-icon.purple { background: #faf5ff; color: #7e22ce; border: 1px solid #e9d5ff; }
+.stat-icon.red { background: #fef2f2; color: #b71c1c; border: 1px solid #fecaca; }
+
+.stat-info .stat-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.stat-info .stat-value {
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--text-dark);
+  line-height: 1.2;
+  margin-top: 0.15rem;
+}
+
+/* ==========================================================================
+   7. GOVERNMENT DATA TABLES (EXCEL & MẪU 02 / MẪU 03 STYLING)
+   ========================================================================== */
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  border: 1.5px solid #cbd5e1;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.kpi-table th {
+  background: linear-gradient(180deg, #800000 0%, #990000 100%);
+  color: #ffffff;
+  font-weight: 800;
+  padding: 0.75rem 0.6rem;
+  text-align: center;
+  border: 1px solid #660000;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.kpi-table td {
+  padding: 0.5rem 0.55rem;
+  border: 1px solid #cbd5e1;
+  vertical-align: middle;
+  line-height: 1.35;
+}
+
+.kpi-table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.kpi-table tbody tr:hover {
+  background-color: #f1f5f9;
+}
+
+/* Editable cells highlight */
+.cell-editable {
+  background-color: var(--excel-input-bg) !important;
+  position: relative; /* Add position relative so absolute select aligns to cell */
+}
+
+.cell-editable input,
+.cell-editable select {
+  background: transparent;
+  border: 1px solid transparent;
+  width: 100%;
+  font-size: 0.85rem;
+  font-family: inherit;
+  padding: 0.35rem 0.45rem;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.cell-editable input:focus,
+.cell-editable select:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2.5px rgba(37, 99, 235, 0.2);
+}
+
+/* Expand the job code selector dropdown on focus to view full text */
+.cell-editable select.select-job:focus {
+  width: 650px !important; /* Make it wider to display full text */
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 999;
+  background: #ffffff !important;
+  border-color: #2563eb;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  font-size: 0.85rem;
+}
+
+.cell-calc {
+  background-color: var(--excel-calc-bg) !important;
+  font-weight: 700;
+  text-align: center;
+  color: var(--excel-calc-text);
+}
+
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.font-bold { font-weight: 800; }
+
+/* Status Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  letter-spacing: 0.02em;
+}
+
+.badge-excellent {
+  background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+  color: #ffffff;
+  border: 1px solid #22c55e;
+}
+
+.badge-good {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  color: #ffffff;
+  border: 1px solid #38bdf8;
+}
+
+.badge-fair {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #ffffff;
+  border: 1px solid #fbbf24;
+}
+
+.badge-poor {
+  background: linear-gradient(135deg, #dc2626 0%, #b71c1c 100%);
+  color: #ffffff;
+  border: 1px solid #f87171;
+}
+
+/* ==========================================================================
+   8. GUIDELINES & 6-AXES KHUNG ĐÁNH GIÁ (TAB 1 STYLES)
+   ========================================================================== */
+
+.guide-box {
+  line-height: 1.7;
+  color: #1e293b;
+}
+
+.guide-box p {
+  font-size: 0.95rem;
+  margin-bottom: 0.85rem;
+}
+
+.guide-box ul {
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.guide-box li {
+  margin-bottom: 0.5rem;
+  font-size: 0.92rem;
+}
+
+.legal-document-card {
+  background: #fffbebfb;
+  border: 1.5px solid #fde68a;
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.legal-document-card h4 {
+  color: #92400e;
+  font-size: 0.95rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ==========================================================================
+   9. DASHBOARD & CHARTS
+   ========================================================================== */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-box {
+  position: relative;
+  height: 340px;
+  width: 100%;
+}
+
+/* ==========================================================================
+   10. FOOTER
+   ========================================================================== */
+
+footer.app-footer {
+  background: linear-gradient(180deg, #0f172a 0%, #090d16 100%);
+  color: #94a3b8;
+  text-align: center;
+  padding: 1.25rem 2rem;
+  font-size: 0.82rem;
+  margin-top: auto;
+  border-top: 3px solid var(--gold-bronze);
+}
+
+footer.app-footer p {
+  max-width: 1000px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+footer.app-footer strong {
+  color: var(--gold-metallic);
+}
+
+/* Row Synchronized Animation on ComboBox Change */
+.axis-row-sync {
+  animation: syncRowFadeIn 0.35s ease-in-out;
+}
+
+@keyframes syncRowFadeIn {
+  from {
+    opacity: 0.3;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   11. PRINT STYLING (A4 OFFICIAL FORM PRINTING)
+   ========================================================================== */
+
+@media print {
+  .top-national-bar,
+  header.app-header,
+  .position-bar,
+  .tabs-bar,
+  .btn,
+  footer.app-footer,
+  .btn-delete-row {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt;
+  }
+  
+  main.main-content {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  
+  .tab-panel {
+    display: block !important;
+  }
+
+  .tab-panel:not(.active) {
+    display: none !important;
+  }
+  
+  .card {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-bottom: 1rem !important;
+  }
+  
+  .table-responsive {
+    border: none !important;
+    box-shadow: none !important;
+  }
+  
+  .kpi-table th {
+    background: #f1f5f9 !important;
+    color: black !important;
+    border: 1px solid black !important;
+  }
+  
+  .kpi-table td {
+    border: 1px solid black !important;
+  }
+}
